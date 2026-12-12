@@ -1,0 +1,16 @@
+start: declaration* value
+declaration: value "->" NAME ";"
+?value: NUMBER -> number
+      | STRING -> string
+      | dictionary
+      | reference
+dictionary: "{" [pair ("," pair)* ","?] "}"
+pair: NAME ":" value
+reference: ".(" NAME ")."
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+NUMBER: /\d+/
+STRING: /\[\[(?s:.*?)\]\]/
+COMMENT: /\|\|[^\r\n]*/
+%import common.WS
+%ignore WS
+%ignore COMMENT

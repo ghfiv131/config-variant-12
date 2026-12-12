@@ -8,3 +8,6 @@ __pycache__/
 output/
 *.pdf
 *.zip
+
+*.yaml
+*.yml
